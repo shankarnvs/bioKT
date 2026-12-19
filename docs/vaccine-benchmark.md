@@ -85,7 +85,7 @@ immunogenic, safe or protective.
   reproduction reached 0.778 and MCC 0.495 at best. The gap is not explained (see section 5).
 - The model that scores higher in the publication holdout (gradient boosting) was not kept, because its advantage
   did not hold across studies.
-- Detail: [IFN-gamma results](../benchmarks/vaccine/results/ifng/RESULTS.md) (not in the public repository) and
+- Detail: `benchmarks/vaccine/results/ifng/RESULTS.md` (a generated results file, not in the public repository) and
   [SESSION_LOG.md](../SESSION_LOG.md) sections 8 and 10.
 
 ### 3.8 Antigenicity
