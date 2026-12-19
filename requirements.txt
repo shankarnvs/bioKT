@@ -1,0 +1,23 @@
+# Python packages for the training, benchmark and analysis scripts.
+# The Kotlin library needs only JDK 17 (see docs/getting-started.md).
+# Not every script needs every package; each script's docstring says what it uses.
+# Versions named in comments are the ones stated in the repository's documentation.
+
+numpy
+scipy
+scikit-learn            # benchmarks/ml pins 1.7.2
+biopython               # ProtParam reference values were generated with 1.88
+matplotlib              # rendering of 3D models and figures
+python-docx             # report generation (benchmarks/vaccine/scripts/update_report_*.py)
+lightgbm                # antigenicity and IFN-gamma comparisons
+torch                   # ESM-2 and ESMFold; install the CPU build from download.pytorch.org if you have no GPU
+transformers            # ESM-2 embeddings (Hugging Face)
+fair-esm                # ESMFold loader (benchmarks/vaccine/structure3d)
+omegaconf
+einops
+ml_collections
+dm-tree
+modelcif
+pytorch-lightning==2.0.9  # ESMFold; see benchmarks/vaccine/structure3d/REBUILD.md
+setuptools<80
+# Python 3.10 is the version used for ESMFold (REBUILD.md). Python 3.14 is not supported by the ESMFold code.

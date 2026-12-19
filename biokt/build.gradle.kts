@@ -22,6 +22,7 @@ dependencies {
     implementation(kotlin("stdlib"))
     testImplementation(kotlin("test"))
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.0")
     add(jmh.implementationConfigurationName, "org.openjdk.jmh:jmh-core:1.37")
     add(jmh.annotationProcessorConfigurationName, "org.openjdk.jmh:jmh-generator-annprocess:1.37")
 }
@@ -31,7 +32,7 @@ kotlin {
     sourceSets {
         named("main") {
             kotlin.setSrcDirs(listOf("."))
-            kotlin.include("*.kt", "rice/*.kt")
+            kotlin.include("*.kt", "rice/*.kt", "structure/**/*.kt", "screening/**/*.kt", "docking/**/*.kt", "modeling/**/*.kt", "dynamics/**/*.kt", "immunology/**/*.kt", "solubility/**/*.kt", "epitope/**/*.kt", "cloning/**/*.kt", "promoter/**/*.kt", "mhc/**/*.kt", "antigenicity/**/*.kt", "allergenicity/**/*.kt", "signalpeptide/**/*.kt")
             kotlin.exclude("BioKtTest.kt")
         }
         named("test") {
@@ -43,7 +44,7 @@ kotlin {
 
 sourceSets.main {
     resources.srcDir(".")
-    resources.include("*_viewer.html", "BIOPYTHON-LICENSE", "membrane-model.tsv")
+    resources.include("*_viewer.html", "BIOPYTHON-LICENSE", "membrane-model.tsv", "promoter/*.tsv", "mhc/*.tsv", "antigenicity/*.tsv", "structure/*.txt", "structure/weights/*.bin", "immunology/*.txt")
 }
 
 tasks.test {

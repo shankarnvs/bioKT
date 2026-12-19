@@ -1,0 +1,8 @@
+# Large external datasets: downloaded on demand, never committed
+data/iedb/
+data/antigen/
+data/esm/
+data/structures/
+# Python bytecode caches
+__pycache__/
+data/external/

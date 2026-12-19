@@ -75,59 +75,49 @@ val score  = DrugProteinBinding.score(drug, prot)       // heuristic ranking res
 
 ## 🚀 Quick Start
 
-### Option 1 — Run the pre-built JAR
+### Option 1 — Build and run the demo
 
 ```bash
-java -jar biokt2.jar
+cd biokt
+sh ./gradlew installDist
+sh ./build/install/biokt/bin/biokt        # Windows: build\install\biokt\bin\biokt.bat
 ```
 
-This runs all 14 demo sections and 39 tests.
+This runs the demo sections and the 39 standalone checks. See [docs/getting-started.md](docs/getting-started.md).
 
 ### Option 2 — Use as a dependency (Gradle Kotlin DSL)
 
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation(files("libs/biokt2.jar"))
+    implementation(files("libs/biokt-2.0.0.jar"))
 }
 ```
 
 ### Option 3 — Use the source directly (recommended for Android)
 
-Copy the production Kotlin files from `biokt/` and `biokt/rice/` into your source set. Include the three `*_viewer.html` files as classpath resources if you use report generation.
+Copy the production Kotlin files from `biokt/` and its production package directories (see [Module Overview](#-module-overview)) into your source set. Include `membrane-model.tsv` at the classpath root for membrane screening. Include the three `*_viewer.html` files as classpath resources if you use report generation.
 
 ---
 
 ## 📦 Module Overview
 
-```
-biokt/
-├── Sequence.kt          # DNASequence, RNASequence, ProteinSequence, Orf
-├── CodonTable.kt        # Standard, Vertebrate Mito, Yeast Mito codon tables
-├── Alignment.kt         # PairwiseAligner, MultipleSequenceAligner, ScoringMatrices
-├── SeqIO.kt             # FASTA / FASTQ / GenBank / Stockholm I/O
-├── Blast.kt             # SequenceDatabase, BLASTn, BLASTp
-├── Phylogenetics.kt     # TreeBuilder (UPGMA, NJ), PhyloTree, DistanceMatrix
-├── Analysis.kt          # RestrictionEnzymes, SeqStats, PopGen, IUPAC
-├── Molecule.kt          # Molecule, Atom, Bond, BondType, Ring, SmilesParser
-├── MolDescriptors.kt    # MolDescriptors, Fingerprints, VirtualScreening
-├── ProteinDescriptors.kt# ProteinDescriptors (AAC, DPC, CTD, QSO, PAAC, …)
-├── SequenceInteraction.kt # ProteinInteraction, DNAInteraction, RNAInteraction, DNARNAInteraction
-├── MoleculeInteraction.kt # DrugProteinBinding, DrugDNABinding, DrugRNABinding, MetalLigandBinding
-├── MLPredictor.kt       # Built-in classifiers and custom model loading
-├── GPTClient.kt         # Multi-provider LLM client (OpenAI, Anthropic, Google, Ollama)
-├── ReportGenerator.kt   # HTML report generation with embedded 3D viewers
-├── Viewer3D.kt          # Three.js 3D viewers (DNA helix, protein, molecule)
-├── TestRunner.kt        # Self-contained 39-test suite (no JUnit needed)
-└── rice/                # Rice genomics subpackage (import biokt.rice.*)
-    ├── RicePackage.kt       # Package entry point, Rice constants, extension functions
-    ├── RiceVariants.kt      # VCF/BCF parsing, SNP/INDEL, LD, genotype matrix
-    ├── GenomeAnnotation.kt  # GFF3/GTF, gene models, RAP-DB/MSU IDs
-    ├── RiceGenomics.kt      # SSR, cis-elements (30), TEs, R-genes, flowering genes, chromosomes
-    ├── RiceExpression.kt    # TPM/FPKM/DESeq2, DE (Welch+BH), co-expression, stress gene sets
-    └── HaplotypeAnalysis.kt # Gabriel blocks, windowed pi/θ_W/Tajima's D, selection sweeps
-└── Main.kt              # Demo entry point
-```
+BioKt builds as one Gradle JVM module. The core APIs use the `biokt` package. The directories below organize the domain-specific Kotlin packages.
+
+| Package | Entry points and capabilities |
+| --- | --- |
+| [biokt](biokt/) | DNA, RNA and protein sequences, sequence I/O, alignment, homology search, phylogenetics, molecular descriptors, interaction scores and reports. `ProteinAnalysis` computes sequence properties; `ProteinMLPredictor` exposes the trained membrane classifier. |
+| [biokt.rice](biokt/rice/) | Rice variant and genome annotation, expression analysis, haplotypes and population statistics. |
+| [biokt.structure](biokt/structure/) | `BackboneGeometry` calculates φ, ψ and ω. `BackboneValidation` reports missing backbone atoms, bond lengths and deviations from generic peptide references. |
+| [biokt.screening](biokt/screening/) | `ProteinScreen` returns a membrane/soluble classification, candidate membrane spans and composition-based helix, turn and sheet fractions. |
+| [biokt.docking](biokt/docking/) | `RigidDocking` searches rigid ligand poses around supplied centers using a geometric contact score. `PoseEvaluation` measures RMSD for corresponding atoms in a common coordinate frame. |
+| [biokt.epitope](biokt/epitope/) | `EpitopePredictor` reports sliding-window B-cell epitope candidates from the Parker hydrophilicity scale (heuristic, not validated). `EpitopeFilter` applies length, score, membrane-overlap, sequon and overlap rules. |
+| [biokt.modeling](biokt/modeling/) | `BackboneModeling` places an atom from internal coordinates and idealizes bond lengths along an existing, continuous backbone. |
+| [biokt.dynamics](biokt/dynamics/) | `ElasticNetwork` calculates Cα normal modes and relative mean-square fluctuations. `Trajectory` calculates per-site RMSF after aligning successive frames. |
+| [biokt.immunology](biokt/immunology/) | `CellHomeostasis` models one resting immune-cell population with constant supply and loss rates for educational use. |
+| [biokt.solubility](biokt/solubility/) | `ExpressionSolubility` predicts soluble or insoluble recombinant expression in *E. coli* at 37 °C using a composition-based discriminant. |
+
+Each module's status, inputs, outputs and evidence are in [docs/models.md](docs/models.md). Some modules are experimental. Those entries say so, and the reasons are given. The [MTBV8 vaccine benchmark](docs/vaccine-benchmark.md) is a worked example that also reports where the methods failed.
 
 ---
 
@@ -375,17 +365,26 @@ val claude = GPTConfig.create {
 
 ```
 bioKT/
-├── README.md
+├── README.md                 # This file
+├── docs/                     # Full documentation (start at docs/README.md)
+├── CONTRIBUTING.md, LICENSE, requirements.txt
+├── benchmarks/               # ML, performance, rice-annotation and MTBV8 vaccine benchmarks
+├── promoter/                 # Yeast promoter-strength model (Python)
 └── biokt/
     ├── *.kt                  # Core sources and BioKtTest.kt
-    ├── rice/                 # Rice genomics sources
-    ├── src/test/kotlin/      # Additional JUnit tests
+    ├── rice/, structure/, screening/, docking/, modeling/
+    ├── dynamics/, immunology/, solubility/, mhc/, antigenicity/, ...
+    ├── membrane-model.tsv    # Trained membrane classifier resource
+    ├── src/test/kotlin/      # JUnit tests
+    ├── src/test/resources/   # Small parity fixtures
     ├── *_viewer.html         # Report viewer resources
-    ├── biokt2.jar            # Previously built demo JAR
     ├── build.gradle.kts
     ├── settings.gradle.kts
     └── gradlew, gradlew.bat
 ```
+
+Large datasets, model weights and generated results are not in the repository. See
+[docs/data-and-weights.md](docs/data-and-weights.md) for what is missing and how to obtain or regenerate it.
 
 ---
 
@@ -407,13 +406,13 @@ runtime dependencies. The library JAR is `build/libs/biokt-2.0.0.jar`.
 ### Requirements
 
 - JDK 17
-- The Gradle wrapper pins Gradle 8.10.2. The build uses Kotlin 1.9.22.
+- The Gradle wrapper pins Gradle 9.7.1. The build uses Kotlin 1.9.22.
 
 ---
 
 ## 📱 Android Integration
 
-Copy the production Kotlin files from `biokt/` and `biokt/rice/` into your Android project's source set. Include the viewer resources if you use report generation.
+Copy the production Kotlin files from `biokt/` and its production package directories (see [Module Overview](#-module-overview)) into your Android project's source set. Bundle `membrane-model.tsv` at the classpath root for membrane screening and the viewer resources for report generation.
 
 ```kotlin
 // build.gradle.kts (app)
@@ -482,7 +481,7 @@ sh ./gradlew run
 
 ## 📚 Documentation
 
-Three documentation formats are included:
+Written documentation for students and researchers is in [docs/README.md](docs/README.md): getting started, architecture, a status and evidence entry for every model, the data guide, a research guide for papers, and a worked case study. Three document formats are also included:
 
 | Format | File | Description |
 |---|---|---|

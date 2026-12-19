@@ -1,0 +1,31 @@
+diff --git a/openfold/utils/__init__.py b/openfold/utils/__init__.py
+index b552ad1..57b08ee 100644
+--- a/openfold/utils/__init__.py
++++ b/openfold/utils/__init__.py
+@@ -5,10 +5,12 @@ import importlib as importlib
+ from . import kernel
+ 
+ _files = glob.glob(os.path.join(os.path.dirname(__file__), "*.py"))
++# Local patch for ESMFold inference only: skip training-only modules that need pytorch_lightning/dllogger.
++_SKIP = {"callbacks", "logger", "seed"}
+ __all__ = [
+     os.path.basename(f)[:-3]
+     for f in _files
+-    if os.path.isfile(f) and not f.endswith("__init__.py")
++    if os.path.isfile(f) and not f.endswith("__init__.py") and os.path.basename(f)[:-3] not in _SKIP
+ ] + ["kernel"]
+ _modules = [(m, importlib.import_module("." + m, __name__)) for m in __all__]
+ for _m in _modules:
+diff --git a/openfold/utils/feats.py b/openfold/utils/feats.py
+index 527141e..6e4e5d5 100644
+--- a/openfold/utils/feats.py
++++ b/openfold/utils/feats.py
+@@ -251,7 +251,7 @@ def frames_and_literature_positions_to_atom14_pos(
+ 
+     # [*, N, 14, 8]
+     group_mask = nn.functional.one_hot(
+-        group_mask,
++        group_mask.long(),  # local patch: torch>=2 requires integer index tensors
+         num_classes=default_frames.shape[-3],
+     )
+ 

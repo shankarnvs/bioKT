@@ -1,0 +1,29 @@
+scrap/
+esm_features_cache/
+benchmarks/vaccine/results/MTBV8_BioKt_Benchmark_Report.docx
+
+# Build output and large local files (never commit)
+biokt/bin/
+biokt/build/
+biokt/structure/weights/
+*.bin
+*.pt
+*.safetensors
+data/
+benchmarks/**/data/
+benchmarks/**/results/
+benchmarks/vaccine/structure3d/docking_*/
+*.tar
+*.zip
+*.pdf
+*.docx
+!BioKt_v2_Tutorial*.docx
+!BioKt_v2_API_Docs.zip
+# Small benchmark inputs (published with the code)
+!benchmarks/vaccine/data/
+benchmarks/vaccine/data/*
+!benchmarks/vaccine/data/paper_table2_epitopes.tsv
+!benchmarks/vaccine/data/uniprot/
+!benchmarks/vaccine/data/allergen/
+benchmarks/vaccine/data/allergen/*
+!benchmarks/vaccine/data/allergen/e_descriptors_allertop.tsv
