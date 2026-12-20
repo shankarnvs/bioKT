@@ -28,7 +28,8 @@ approximate: they come from the session log and the file modification times.
 ## 2. Vaccine benchmark history (session log)
 
 The MTBV8 benchmark was developed in sessions from 27 November to 19 December 2026. The full log is in
-[SESSION_LOG.md](../SESSION_LOG.md). The main phases:
+[SESSION_LOG.md](../SESSION_LOG.md). The model-by-model history, with datasets and rebuild steps, is in
+[ML model history](ml-model-history.md). The main phases:
 
 | Phase | Dates | Outcome |
 |---|---|---|
@@ -39,7 +40,7 @@ The MTBV8 benchmark was developed in sessions from 27 November to 19 December 20
 | Paper review and hybrid reproduction | 1 Dec | IFNepitope hybrid not reproduced (0.778 vs 0.821 accuracy) |
 | Structure runtime fix and class I HLA features | 2 Dec | `ss-weights.txt` restored; HLA-aware class I models add about 0.02 AUC, still near chance |
 | Signal peptide, allergenicity, antigenicity v2 | 2 to 10 Dec | Signal peptide model with homology-grouped CV; AllerTOP v2 port (accuracy 0.806); per-segment drivers |
-| Sequence-to-structure and 3D models | 4 to 12 Dec | seq2struct Q3 0.553 on held-out proteins (0.544 baseline); ESMFold model; domain-based construct model; docking control fails |
+| Sequence-to-structure and 3D models | 4 to 12 Dec | Sequence-to-structure network on ESM-2 embeddings: Q3 0.767 on held-out proteins (0.544 baseline); ESMFold model; domain-based construct model; docking control fails |
 | Documentation and public release | 19 Dec | This documentation; public code-only repository |
 
 ## 3. What was decided along the way

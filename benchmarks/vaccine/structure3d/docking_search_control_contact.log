@@ -1,0 +1,5 @@
+seed 1: best energy -68.0, RMSD 64.6 A, centroid error 59.0 A, Jaccard 0.00
+seed 2: best energy -62.0, RMSD 61.4 A, centroid error 57.9 A, Jaccard 0.00
+seed 3: best energy -141.0, RMSD 22.1 A, centroid error 8.3 A, Jaccard 0.25
+site (centroid <=15 A) for best pose: 1 of 3 seeds
+pose (RMSD <=5 A) among all poses: 0 of 13

@@ -1,0 +1,13 @@
+metric	value
+residues	933
+confident_runs	41
+residues_in_confident_runs	519
+fraction_residues_in_confident_runs	0.556
+ca_ca_bond_mean_A	3.815
+ca_ca_bond_max_dev_A	0.461
+nonneighbour_pairs_under_3.8A	11
+radius_of_gyration_A	89.36
+confident_run_rigid_fit_rmsd_mean_A	0.025
+confident_run_rigid_fit_rmsd_max_A	0.176
+selected_seed	0
+final_loss	603.91

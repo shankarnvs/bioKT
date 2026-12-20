@@ -18,6 +18,11 @@ code uses JUnit 5 and, for the JMH benchmarks, JMH 1.37. These are fetched by Gr
 Python packages are listed in [requirements.txt](../requirements.txt). Not every script needs every package.
 Each script's header states what it needs.
 
+**Clarification: datasets and trained models.** The repository does not contain third-party datasets or the large
+trained models. The ESM-based predictors and the sequence-to-structure network need weight files that you build
+yourself. The promoter, MHC, antigenicity and secondary-structure predictors run from the small parameter files that
+are included. To rebuild a model, follow [ML model history §4](ml-model-history.md#4-how-to-rebuild-each-model).
+
 ## 2. Clone and build
 
 ```bash

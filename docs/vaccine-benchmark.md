@@ -28,7 +28,7 @@ immunogenic, safe or protective.
 | IFN-gamma inducing epitopes | Built; **does not beat chance** | Held-out AUC about 0.53; external test 0.52 | Section 3.7 |
 | Antigenicity | Proxy only | Construct probability 0.948 (VaxiJen 0.97); 7 of 8 proteins called antigenic (paper: 8) | Section 3.8 |
 | Allergenicity (AllerTOP) | Implemented; cross-validated | 10-fold CV accuracy 0.806 (paper's tool reports 0.887) | Section 3.9 |
-| Signal peptide removal | Implemented | Grouped CV: sensitivity 0.592, specificity 0.955 | Section 3.10 |
+| Signal peptide removal | Benchmarked | Homology-clustered CV: sensitivity 0.956, specificity 0.981 (no cleavage-site prediction) | Section 3.10 |
 | Secondary structure | Composition proxy, then a trained model | Trained MLP Q3 0.715 (majority 0.504) | Section 3.11 |
 | Codon optimisation, *E. coli* | Reproduced for constraints; GC differs | GC 66.2% (paper 54.8%); NcoI/XhoI absent from CDS | Section 3.12 |
 | 3D models of the construct | Built; **not validated** | Coarse Cα trace; ESMFold mean pLDDT 30.0 | Section 3.13 |
@@ -105,10 +105,12 @@ immunogenic, safe or protective.
 - The training data for this model is not in the repository. See [data guide](data-and-weights.md).
 
 ### 3.10 Signal peptide
-- ESM-2 features with a classifier, evaluated with homology-grouped five-fold CV (n = 1,898 sequences).
-- Sensitivity 0.592, specificity 0.955, accuracy 0.797, MCC 0.602.
-- Exact cleavage-site accuracy is low: 79 of 489 correct positive calls were exact and 209 of 489 were within two
-  residues. Use the call, not the exact position.
+- ESM-2 8M features with a logistic classifier, evaluated with homology-clustered five-fold CV (n = 1,898 sequences).
+- Homology-clustered (40% identity) pooled result: sensitivity 0.956, specificity 0.981, accuracy 0.970, MCC 0.940.
+  Random five-fold gives 0.955, 0.980, 0.969 and 0.938.
+- The detector is a yes or no call. It does not predict the cleavage position. The cleavage-site counts that appear in
+  earlier notes (79 of 489 exact, 209 of 489 within two residues) belong to the rule-based reference.
+- Full procedure and numbers: [ML model history §3.7](ml-model-history.md).
 
 ### 3.11 Secondary structure
 - Composition-only fractions (42.1 / 38.5 helix, 46.1 / 30.0 coil, 11.8 / 27.2 strand, paper / BioKt) are not
@@ -131,8 +133,11 @@ immunogenic, safe or protective.
   confidence. Two Cα atoms are 1.44 Å apart (residues 281 and 653), which real backbones do not allow.
 - **Domain model:** AlphaFold domains (HBHA and others) placed in a whole-construct trace, so that confident
   regions keep their AlphaFold geometry. The fused construct is not predicted as one chain.
-- Rebuild steps: [REBUILD.md](../benchmarks/vaccine/structure3d/REBUILD.md). Model files are not in the public
-  repository.
+- Rebuild steps: [REBUILD.md](../benchmarks/vaccine/structure3d/REBUILD.md). The ESM-2 and ESMFold weight files are not in
+  the repository. The generated structures are: `benchmarks/vaccine/structure3d/construct_esmfold.pdb` (ESMFold
+  construct model), `construct_ca_model.pdb` (restraint-based Cα trace), and `domain_model/construct_domain_model.pdb`
+  (AlphaFold domains in a whole-construct trace), with their summary tables and the pLDDT render
+  `construct_esmfold_plddt_front.png`.
 
 ### 3.14 TLR4 docking
 - Rigid-body CA-only docking (`RigidDocking`) of the construct model against human TLR4, with MD-2 from the 3FXI
@@ -180,6 +185,10 @@ This writes `metrics.tsv`, the construct FASTA, the codon-optimised FASTA and th
 `benchmarks/vaccine/results/`. Those outputs are generated, so they are not committed.
 
 Steps that need downloaded data are listed in [data guide](data-and-weights.md#4-what-each-task-needs).
+
+**Clarification.** The datasets behind the trained models are not in this repository, and neither are the large
+trained models. To rerun a model, download its data from the source in [ML model history §2](ml-model-history.md#2-datasets-what-they-are-where-they-come-from-and-where-to-put-them),
+then rebuild it with the steps in [§4](ml-model-history.md#4-how-to-rebuild-each-model).
 
 ## 7. Where the numbers are
 

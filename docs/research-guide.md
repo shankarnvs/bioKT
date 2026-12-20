@@ -15,7 +15,9 @@ Write down, in one paragraph:
    a tool "works".
 2. **The claim you would make if it works**, and the claim you would make if it does not. Both must be
    publishable. If only success is publishable, the study is underpowered or the question is wrong.
-3. **The data**, with source, version, download date and licence (see [data guide](data-and-weights.md)).
+3. **The data**, with source, version, download date and licence (see [data guide](data-and-weights.md)). The
+   datasets and the large trained models are not in this repository. Download the data, then rebuild the model
+   before you use it (see [ML model history §4](ml-model-history.md#4-how-to-rebuild-each-model)).
 4. **The baseline.** What is the simplest method that answers the same question? Common baselines:
    majority class, length only, composition only, GC content only, the published tool you are comparing with.
 5. **The evaluation.** How you split the data, which metric, and what counts as a meaningful improvement.

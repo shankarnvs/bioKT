@@ -383,8 +383,10 @@ bioKT/
     └── gradlew, gradlew.bat
 ```
 
-Large datasets, model weights and generated results are not in the repository. See
-[docs/data-and-weights.md](docs/data-and-weights.md) for what is missing and how to obtain or regenerate it.
+Large datasets, model weights and generated results are not in the repository. The MTBV8 3D structure files are
+included. Datasets and trained models must be downloaded and built: see
+[docs/data-and-weights.md](docs/data-and-weights.md) for what is missing, and
+[docs/ml-model-history.md](docs/ml-model-history.md) for the data sources and rebuild steps for each model.
 
 ---
 

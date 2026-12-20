@@ -11,8 +11,16 @@ It does **not** hold:
 
 - Downloaded datasets (IEDB exports, Zenodo, UniProt bulk downloads, AlphaFold archives).
 - Model weights over 1 MB, including the ESM-2 and sequence-to-structure weights and all ESMFold weights.
-- Generated results, figures, reports, logs, docking outputs and 3D model files.
+- Generated results, figures, reports and logs. The exception is the 3D structures from the MTBV8 structure work
+  (each under 1 MB). They are in `benchmarks/vaccine/structure3d/` so that the structure model can be inspected
+  without running ESMFold. Docking outputs are included as logs only.
 - Build output (`build/`, `biokt/bin/`).
+
+**Clarification: models and datasets are built, not supplied.** The datasets and the large trained models are not in
+the repository. You download each dataset from its source, then run the script that builds the model. Section 3
+and [ML model history §4](ml-model-history.md#4-how-to-rebuild-each-model) list the steps. The small parameter files in
+section 1 are included because the library loads them at run time. Retraining regenerates them, and the parity tests
+must pass after you do.
 
 Everything listed below can be obtained or regenerated. The instructions name the script that uses each item.
 
@@ -27,6 +35,7 @@ Everything listed below can be obtained or regenerated. The instructions name th
 | Vaccine benchmark inputs: 41 epitopes from the paper, nine UniProt FASTA sequences (CC BY 4.0) | `benchmarks/vaccine/data/paper_table2_epitopes.tsv`, `benchmarks/vaccine/data/uniprot/` | MTBV8 benchmark |
 | AllerTOP E-descriptor table | `benchmarks/vaccine/data/allergen/e_descriptors_allertop.tsv` | Allergenicity |
 | Gradle wrapper JAR | `biokt/gradle/wrapper/gradle-wrapper.jar` | `gradlew` |
+| MTBV8 3D structures: ESMFold construct model, Cα trace, AlphaFold domain model, with summary tables and renders | `benchmarks/vaccine/structure3d/construct_esmfold.pdb`, `construct_ca_model.pdb`, `domain_model/`, `construct_esmfold_summary.tsv`, `construct_esmfold_plddt_front.png` | Structure review. These are outputs, not inputs, and they are not validated (see [vaccine benchmark §3.13](vaccine-benchmark.md)). |
 
 ## 2. External datasets (not in the repository)
 

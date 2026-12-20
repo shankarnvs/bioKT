@@ -1,0 +1,5 @@
+seed 1: no clash-free pose found (max_clash=15)
+seed 2: best energy -48.6, RMSD 60.9 A, centroid error 56.8 A, Jaccard 0.00
+seed 3: best energy -24.3, RMSD 60.9 A, centroid error 56.1 A, Jaccard 0.00
+site (centroid <=15 A) for best pose: 0 of 2 seeds
+pose (RMSD <=5 A) among all poses: 0 of 5

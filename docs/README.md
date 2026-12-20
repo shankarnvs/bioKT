@@ -15,6 +15,7 @@ were evaluated, found to be weak, and kept for transparency. These documents say
 | Understand the code layout and what each package does | [Architecture](architecture.md) |
 | Look up a specific predictor: inputs, outputs, evidence, limits | [Models and modules](models.md) |
 | Know what is *not* in the repository and where to get it | [Data, weights and external resources](data-and-weights.md) |
+| See how each ML model was built, what data it used, and how to rebuild it | [ML model history](ml-model-history.md) |
 | Plan a student project or a paper using BioKt | [Research guide](research-guide.md) |
 | See a full worked example and its results, including failures | [MTBV8 vaccine benchmark](vaccine-benchmark.md) |
 | Understand how the project got to its current state | [Development history](development-history.md) |

@@ -1,0 +1,6 @@
+metric	value
+residues	933
+ca_atoms	933
+mean_plddt	30.02
+plddt_ge_70_fraction	0.054
+plddt_ge_90_fraction	0.000
